@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PowerTile</string>
+    <string name="tile_power">Power menu</string>
+    <string name="tile_sleep">Sleep</string>
+    <string name="on">ON</string>
+    <string name="off">OFF</string>
+    <string name="status_fmt">Accessibility service (power menu): %1$s\nDevice admin (sleep): %2$s</string>
+    <string name="setup_help">1. Enable the accessibility service.\n2. Enable device admin.\n3. Pull down the notification shade, tap the edit (pencil) icon and drag the "Power menu" and "Sleep" tiles into the top area.\n4. Optional: add the PowerTile widget to the home screen.</string>
+    <string name="btn_accessibility">1. Open accessibility settings</string>
+    <string name="btn_admin">2. Enable device admin</string>
+    <string name="btn_test_power">Test: power menu</string>
+    <string name="btn_test_sleep">Test: sleep</string>
+    <string name="btn_remove_admin">Remove device admin (needed before uninstall)</string>
+    <string name="admin_explanation">Only used to turn the screen off when you tap the Sleep tile. PowerTile cannot do anything else with this permission.</string>
+    <string name="need_accessibility">Enable the PowerTile accessibility service first.</string>
+    <string name="need_admin">Enable PowerTile device admin first.</string>
+    <string name="accessibility_description">Lets PowerTile open the system power menu. It does not read your screen.</string>
+</resources>

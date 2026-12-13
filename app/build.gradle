@@ -1,0 +1,28 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.blackeagle1903.powertile'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.blackeagle1903.powertile'
+        minSdk 24
+        // Target 28 on purpose: keeps legacy behavior that old EMUI 8 tablets expect.
+        targetSdk 28
+        versionCode 1
+        versionName '1.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+}
