@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Only used on Android 8 and older, to shorten the screen timeout for Sleep -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+
     <application
         android:allowBackup="false"
         android:icon="@drawable/ic_launcher"
@@ -62,18 +65,10 @@
                 android:resource="@xml/accessibility_service_config" />
         </service>
 
-        <!-- Device admin, only used for DevicePolicyManager.lockNow() -->
+        <!-- Restores the screen timeout after Sleep on Android 8 -->
         <receiver
-            android:name=".SleepAdminReceiver"
-            android:exported="true"
-            android:permission="android.permission.BIND_DEVICE_ADMIN">
-            <meta-data
-                android:name="android.app.device_admin"
-                android:resource="@xml/device_admin" />
-            <intent-filter>
-                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
-            </intent-filter>
-        </receiver>
+            android:name=".RestoreReceiver"
+            android:exported="false" />
 
         <receiver
             android:name=".PowerWidgetProvider"

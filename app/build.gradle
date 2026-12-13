@@ -11,8 +11,8 @@ android {
         minSdk 24
         // Target 28 on purpose: keeps legacy behavior that old EMUI 8 tablets expect.
         targetSdk 28
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '1.1'
     }
 
     compileOptions {

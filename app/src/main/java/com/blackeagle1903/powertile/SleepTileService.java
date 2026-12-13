@@ -7,6 +7,7 @@ import android.service.quicksettings.TileService;
 public class SleepTileService extends TileService {
     @Override
     public void onStartListening() {
+        Actions.restoreTimeout(this);
         Tile tile = getQsTile();
         if (tile != null) {
             tile.setState(Tile.STATE_INACTIVE);
