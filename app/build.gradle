@@ -24,6 +24,13 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
 
+    lint {
+        // Personal sideloaded app: lint must not block release builds.
+        // targetSdk 28 is intentional (old EMUI 8 tablet) and would fail the release lint check.
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
     buildTypes {
         release {
             minifyEnabled false
