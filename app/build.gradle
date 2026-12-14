@@ -2,6 +2,10 @@ plugins {
     id 'com.android.application'
 }
 
+// Version comes from the release workflow (git tag); defaults are used for local builds.
+def appVersion = project.findProperty('appVersion') ?: '1.0.0'
+def appVersionCode = (project.findProperty('appVersionCode') ?: '1').toInteger()
+
 android {
     namespace 'com.blackeagle1903.powertile'
     compileSdk 34
@@ -11,8 +15,8 @@ android {
         minSdk 24
         // Target 28 on purpose: keeps legacy behavior that old EMUI 8 tablets expect.
         targetSdk 28
-        versionCode 2
-        versionName '1.1'
+        versionCode appVersionCode
+        versionName appVersion
     }
 
     compileOptions {
@@ -23,6 +27,9 @@ android {
     buildTypes {
         release {
             minifyEnabled false
+            // No keystore on purpose: signed with the default debug key so the APK installs.
+            // Use a real signing key only when publishing to Google Play.
+            signingConfig signingConfigs.debug
         }
     }
 }

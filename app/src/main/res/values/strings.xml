@@ -7,7 +7,7 @@
     <string name="off">OFF</string>
     <string name="status_a">Accessibility service: %1$s</string>
     <string name="status_w">Modify system settings: %1$s</string>
-    <string name="setup_help">1. Enable the accessibility service.\n2. Pull down the notification shade, tap the edit (pencil) icon and drag the "Power menu" and "Sleep" tiles into the top area.\n3. Optional: add the PowerTile widget to the home screen.</string>
+    <string name="setup_help">1. Enable the accessibility service.\n2. Pull down the notification shade, tap the edit (pencil) icon and drag the "Power menu" and "Sleep" tiles into the top area.</string>
     <string name="setup_help_old">Android 8 or older: also allow PowerTile to modify system settings. Sleep then shortens the screen timeout for a moment, so the screen turns off by itself after about 10 seconds (the same as a normal timeout, so face unlock keeps working).</string>
     <string name="btn_accessibility">Open accessibility settings</string>
     <string name="btn_write_settings">Allow modifying system settings</string>

@@ -3,6 +3,7 @@
 
     <!-- Only used on Android 8 and older, to shorten the screen timeout for Sleep -->
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:allowBackup="false"
@@ -18,14 +19,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- Invisible trampoline used by the home screen widget buttons -->
-        <activity
-            android:name=".ActionActivity"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:noHistory="true"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
         <!-- Quick Settings tile: system power menu -->
         <service
@@ -65,20 +58,13 @@
                 android:resource="@xml/accessibility_service_config" />
         </service>
 
-        <!-- Restores the screen timeout after Sleep on Android 8 -->
+        <!-- Restores the screen timeout after Sleep on Android 8 (alarm or reboot) -->
         <receiver
             android:name=".RestoreReceiver"
-            android:exported="false" />
-
-        <receiver
-            android:name=".PowerWidgetProvider"
             android:exported="true">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/power_widget_info" />
         </receiver>
     </application>
 </manifest>

@@ -14,7 +14,7 @@ import android.os.SystemClock;
 import android.provider.Settings;
 import android.widget.Toast;
 
-/** Shared logic for tiles, widget and the main screen. */
+/** Shared logic for the tiles and the main screen. */
 final class Actions {
     private static final String PREFS = "powertile";
     private static final String KEY_ORIGINAL_TIMEOUT = "original_timeout";
